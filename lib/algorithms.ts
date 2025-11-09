@@ -247,4 +247,40 @@ export const algorithms: Algorithm[] = [
       ciphertext: "F9E3D2C1B8A7F6E5",
     },
   },
+  {
+    id: "caesar",
+    name: "Caesar Cipher",
+    category: "symmetric",
+    keySize: "1-25 (shift value)",
+    useCases: ["Historical cipher", "Educational purposes", "Simple obfuscation", "Puzzle games"],
+    description: "One of the oldest known encryption techniques. Shifts each letter by a fixed number of positions in the alphabet.",
+    securityLevel: "deprecated",
+    year: -50,
+    steps: [
+      {
+        title: "Key Selection",
+        description: "Choose a shift value between 1 and 25 (Caesar originally used 3).",
+        example: "Shift = 3",
+      },
+      {
+        title: "Character Processing",
+        description: "For each letter, shift it forward in the alphabet by the key amount.",
+        example: "A → D, B → E, C → F",
+      },
+      {
+        title: "Alphabet Wrapping",
+        description: "When reaching the end of alphabet, wrap around to the beginning.",
+        example: "X → A, Y → B, Z → C (with shift 3)",
+      },
+      {
+        title: "Non-alphabetic Preservation",
+        description: "Numbers, spaces, and special characters remain unchanged.",
+      },
+    ],
+    example: {
+      plaintext: "Hello, World!",
+      key: "3",
+      ciphertext: "Khoor, Zruog!",
+    },
+  },
 ]
