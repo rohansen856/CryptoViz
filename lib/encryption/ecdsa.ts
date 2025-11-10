@@ -267,39 +267,28 @@ export function demonstrateECDSA(input: string): string {
   try {
     const ecdsa = new ECDSA()
 
-    // Generate key pair
-    const keyPair = ecdsa.generateKeyPair()
+    // Use input to generate deterministic key (for consistent demo)
+    const inputBytes = new TextEncoder().encode(input)
+    const hashBytes = new Uint8Array(32)
+    for (let i = 0; i < 32; i++) {
+      hashBytes[i] = inputBytes[i % inputBytes.length] ^ (i + 0x5A)
+    }
+    const seed = BigInt('0x' + bytesToHex(hashBytes))
+    const privateKey = (seed % (CURVE.n - 1n)) + 1n
 
     // Create message hash
     const messageHash = hashSHA256(input)
 
     // Sign the message
-    const signature = ecdsa.sign(messageHash, keyPair.privateKey)
+    const signature = ecdsa.sign(messageHash, privateKey)
 
-    // Verify the signature
-    const isValid = ecdsa.verify(messageHash, signature, keyPair.publicKey)
-
-    // Bitcoin-style signature
-    const bitcoinSig = ecdsa.signBitcoinTransaction(input, keyPair.privateKey)
-
-    // Ethereum-style signature
-    const ethereumSig = ecdsa.signEthereumTransaction(input, keyPair.privateKey)
-
-    return JSON.stringify({
-      message: `Signing: "${input}"`,
-      messageHash,
-      signature: {
-        r: signature.r.toString(16),
-        s: signature.s.toString(16)
-      },
-      verification: isValid,
-      bitcoinSignature: bitcoinSig.slice(0, 32) + '...',
-      ethereumSignature: ethereumSig.slice(0, 32) + '...',
-      algorithm: 'ECDSA with secp256k1'
-    }, null, 2)
+    // Return DER-style signature (r + s concatenated)
+    const rHex = signature.r.toString(16).padStart(64, '0')
+    const sHex = signature.s.toString(16).padStart(64, '0')
+    return rHex + sHex
 
   } catch (error) {
-    return "Error: ECDSA operation failed"
+    return "Error: ECDSA signature failed"
   }
 }
 

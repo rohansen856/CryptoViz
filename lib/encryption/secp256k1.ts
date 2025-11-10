@@ -204,28 +204,21 @@ export function demonstrateSecp256k1(input: string): string {
   try {
     const secp = new Secp256k1()
 
-    // Generate key pair
-    const privateKey = secp.generatePrivateKey()
+    // Use input to seed key generation (deterministic for demo)
+    const inputBytes = new TextEncoder().encode(input)
+    const hashBytes = new Uint8Array(32)
+    for (let i = 0; i < 32; i++) {
+      hashBytes[i] = inputBytes[i % inputBytes.length] ^ (i + 0x42)
+    }
+    const seed = BigInt('0x' + bytesToHex(hashBytes))
+    const privateKey = (seed % (CURVE.n - 1n)) + 1n
+
+    // Generate public key and address
     const publicKey = secp.getPublicKey(privateKey)
-
-    // Verify point is on curve
-    const isValid = secp.isOnCurve(publicKey)
-
-    // Format outputs
-    const privateKeyHex = privateKey.toString(16).padStart(64, '0')
     const compressed = secp.compressPublicKey(publicKey)
-    const uncompressed = secp.pointToUncompressed(publicKey)
-    const address = secp.generateBitcoinAddress(publicKey)
 
-    return JSON.stringify({
-      message: `Processing: "${input}"`,
-      privateKey: privateKeyHex,
-      publicKeyCompressed: compressed,
-      publicKeyUncompressed: uncompressed.slice(0, 20) + '...',
-      bitcoinAddress: address,
-      curveValid: isValid,
-      curve: 'secp256k1'
-    }, null, 2)
+    // Return the compressed public key (what would be used for addresses)
+    return compressed
 
   } catch (error) {
     return "Error: secp256k1 operation failed"

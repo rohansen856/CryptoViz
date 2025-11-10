@@ -315,7 +315,7 @@ export const algorithms: Algorithm[] = [
     example: {
       plaintext: "Message for signing",
       key: "Private key (256-bit random)",
-      ciphertext: "Public key coordinates + Address",
+      ciphertext: "02a1b2c3d4e5f6789abcdef0123456789abcdef0123456789abcdef0123456789a",
     },
   },
   {
@@ -351,7 +351,7 @@ export const algorithms: Algorithm[] = [
     example: {
       plaintext: "Transfer 1 BTC to Alice",
       key: "ECDSA private key",
-      ciphertext: "Digital signature (r, s, v)",
+      ciphertext: "a1b2c3d4e5f6789abcdef0123456789abcdef0123456789abcdef0123456789ab7c8d9e0f1a2b3c4d5e6f7890abcdef0123456789abcdef0123456789abcdef01",
     },
   },
   {
