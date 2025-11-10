@@ -20,7 +20,7 @@ export default function AboutPage() {
               About CryptoViz
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              An interactive educational platform for learning cryptographic algorithms through visual simulations and step-by-step walkthroughs.
+              An interactive educational platform for learning cryptographic algorithms used in blockchain, Bitcoin, Ethereum, and traditional security through visual simulations and step-by-step walkthroughs.
             </p>
           </div>
 
@@ -35,8 +35,8 @@ export default function AboutPage() {
             <CardContent className="space-y-4">
               <p className="text-muted-foreground">
                 CryptoViz is designed to make cryptographic algorithms accessible and understandable through interactive visualizations.
-                Whether you're a student learning about encryption, a developer implementing security features, or simply curious about
-                how data protection works, this platform provides hands-on experience with real encryption algorithms.
+                Whether you're a student learning about encryption, a blockchain developer implementing security features, or simply curious about
+                how Bitcoin and Ethereum protect data, this platform provides hands-on experience with real encryption algorithms used in cryptocurrency and traditional security.
               </p>
 
               <div className="grid gap-4 md:grid-cols-3">
@@ -51,7 +51,7 @@ export default function AboutPage() {
                   <Cpu className="h-5 w-5 text-primary mt-1" />
                   <div>
                     <h3 className="font-semibold">Multiple Algorithms</h3>
-                    <p className="text-sm text-muted-foreground">Symmetric, asymmetric, and hashing algorithms implemented</p>
+                    <p className="text-sm text-muted-foreground">Traditional cryptography + blockchain algorithms (Bitcoin, Ethereum)</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -180,8 +180,10 @@ export default function AboutPage() {
               <div className="bg-muted/50 p-4 rounded-lg">
                 <h4 className="font-semibold mb-2">Ways to Contribute:</h4>
                 <ul className="text-sm text-muted-foreground space-y-1">
-                  <li>• Add new encryption algorithms (AES variants, modern ciphers, post-quantum cryptography)</li>
+                  <li>• Add new blockchain algorithms (EdDSA, Blake2, Poseidon, zk-SNARKs)</li>
+                  <li>• Implement post-quantum cryptography (Kyber, Dilithium)</li>
                   <li>• Improve algorithm implementations for better accuracy</li>
+                  <li>• Add support for more blockchain networks (Solana, Cardano, Polkadot)</li>
                   <li>• Enhance the user interface and user experience</li>
                   <li>• Add more detailed explanations and educational content</li>
                   <li>• Fix bugs and improve performance</li>
@@ -198,7 +200,7 @@ export default function AboutPage() {
               <CardTitle>Supported Algorithms</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid gap-4 md:grid-cols-3">
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <div>
                   <h4 className="font-semibold mb-2 text-blue-600 dark:text-blue-400">Symmetric Encryption</h4>
                   <ul className="text-sm space-y-1 text-muted-foreground">
@@ -206,6 +208,7 @@ export default function AboutPage() {
                     <li>• ChaCha20</li>
                     <li>• Blowfish</li>
                     <li>• 3DES (Triple DES)</li>
+                    <li>• Caesar Cipher</li>
                   </ul>
                 </div>
                 <div>
@@ -213,12 +216,26 @@ export default function AboutPage() {
                   <ul className="text-sm space-y-1 text-muted-foreground">
                     <li>• RSA (Rivest–Shamir–Adleman)</li>
                     <li>• ECC (Elliptic Curve Cryptography)</li>
+                    <li>• secp256k1 (Bitcoin/Ethereum)</li>
+                    <li>• ECDSA Digital Signatures</li>
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-semibold mb-2 text-slate-600 dark:text-slate-400">Hashing</h4>
+                  <h4 className="font-semibold mb-2 text-slate-600 dark:text-slate-400">Hash Functions</h4>
                   <ul className="text-sm space-y-1 text-muted-foreground">
                     <li>• SHA-3 (Secure Hash Algorithm 3)</li>
+                    <li>• SHA-256 (Bitcoin)</li>
+                    <li>• Keccak-256 (Ethereum)</li>
+                    <li>• RIPEMD-160</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-2 text-orange-600 dark:text-orange-400">🔥 Blockchain Crypto</h4>
+                  <ul className="text-sm space-y-1 text-muted-foreground">
+                    <li>• Bitcoin key generation</li>
+                    <li>• Ethereum address creation</li>
+                    <li>• Transaction signing</li>
+                    <li>• Merkle tree hashing</li>
                   </ul>
                 </div>
               </div>
