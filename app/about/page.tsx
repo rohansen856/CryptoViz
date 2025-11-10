@@ -230,7 +230,7 @@ export default function AboutPage() {
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-semibold mb-2 text-orange-600 dark:text-orange-400">🔥 Blockchain Crypto</h4>
+                  <h4 className="font-semibold mb-2 text-orange-600 dark:text-orange-400">Blockchain Crypto</h4>
                   <ul className="text-sm space-y-1 text-muted-foreground">
                     <li>• Bitcoin key generation</li>
                     <li>• Ethereum address creation</li>

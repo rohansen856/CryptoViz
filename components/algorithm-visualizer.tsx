@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Eye, EyeOff } from "lucide-react"
 import { encrypt } from "@/lib/encryption"
+import { AlgorithmFlow } from "@/components/flow/AlgorithmFlow"
 
 interface AlgorithmVisualizerProps {
   algorithm: Algorithm
@@ -48,6 +49,8 @@ export function AlgorithmVisualizer({ algorithm }: AlgorithmVisualizerProps) {
 
   return (
     <div className="space-y-6">
+      <div className="space-y-6">
+        <h2 className="text-2xl font-bold text-center">Flow Visualization</h2>
       <div className="grid gap-4 md:grid-cols-2">
         <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
           <CardHeader>
@@ -164,24 +167,81 @@ export function AlgorithmVisualizer({ algorithm }: AlgorithmVisualizerProps) {
         </CardContent>
       </Card>
 
-      <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50 to-transparent dark:border-emerald-900/30 dark:from-emerald-950/20">
-        <CardHeader>
-          <CardTitle className="text-lg">
-            {algorithm.category === "hashing" ? "Hash Result" : "Result: Ciphertext"}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <div className="font-mono text-sm p-4 bg-card rounded border border-border break-all min-h-[60px] flex items-center">
-            {encryptedResult || <span className="text-muted-foreground italic">Enter text to see result...</span>}
-          </div>
-          {encryptedResult && (
-            <div className="text-xs text-muted-foreground">
-              Output length: {encryptedResult.length} characters
-              {algorithm.category === "hashing" && " (fixed hash size)"}
+        <AlgorithmFlow
+          algorithm={algorithm}
+          inputText={inputText}
+          inputKey={inputKey}
+          encryptedResult={encryptedResult}
+        />
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Encryption Process Steps</CardTitle>
+            <CardDescription>
+              Step {currentStep + 1} of {algorithm.steps.length}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div className="space-y-3">
+              <h3 className="text-lg font-semibold text-primary">{step.title}</h3>
+              <p className="text-muted-foreground">{step.description}</p>
+              {step.example && (
+                <div className="p-3 bg-muted rounded-lg border border-border">
+                  <p className="text-sm font-mono text-muted-foreground">{step.example}</p>
+                </div>
+              )}
             </div>
-          )}
-        </CardContent>
-      </Card>
+
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" onClick={handlePrevious} disabled={currentStep === 0}>
+                Previous
+              </Button>
+              <Button
+                onClick={handleNext}
+                disabled={currentStep === algorithm.steps.length - 1}
+                className="bg-primary hover:bg-primary/90"
+              >
+                Next
+              </Button>
+              <Button variant="outline" onClick={handleReset}>
+                Reset
+              </Button>
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex justify-between text-xs text-muted-foreground mb-2">
+                {algorithm.steps.map((_, index) => (
+                  <div
+                    key={index}
+                    className={`h-1 flex-1 rounded-full mx-1 transition-colors ${
+                      index <= currentStep ? "bg-primary" : "bg-border"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50 to-transparent dark:border-emerald-900/30 dark:from-emerald-950/20">
+          <CardHeader>
+            <CardTitle className="text-lg">
+              {algorithm.category === "hashing" ? "Hash Result" : "Result: Ciphertext"}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="font-mono text-sm p-4 bg-card rounded border border-border break-all min-h-[60px] flex items-center">
+              {encryptedResult || <span className="text-muted-foreground italic">Enter text to see result...</span>}
+            </div>
+            {encryptedResult && (
+              <div className="text-xs text-muted-foreground">
+                Output length: {encryptedResult.length} characters
+                {algorithm.category === "hashing" && " (fixed hash size)"}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
     </div>
   )
 }
