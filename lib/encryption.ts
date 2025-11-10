@@ -9,6 +9,11 @@ import { encrypt3DES } from './encryption/des'
 import { encryptRSA } from './encryption/rsa'
 import { encryptECC } from './encryption/ecc'
 import { encryptCaesar } from './encryption/caesar'
+import { demonstrateSecp256k1 } from './encryption/secp256k1'
+import { demonstrateECDSA } from './encryption/ecdsa'
+import { hashSHA256 } from './encryption/sha256'
+import { hashKeccak256 } from './encryption/keccak256'
+import { hashRIPEMD160 } from './encryption/ripemd160'
 
 // Main encryption function that routes to appropriate algorithm
 export function encrypt(plaintext: string, algorithm: string, key: string): string {
@@ -40,6 +45,21 @@ export function encrypt(plaintext: string, algorithm: string, key: string): stri
       case "caesar":
         const shift = parseInt(key) || 3
         return encryptCaesar(plaintext, shift)
+
+      case "secp256k1":
+        return demonstrateSecp256k1(plaintext)
+
+      case "ecdsa":
+        return demonstrateECDSA(plaintext)
+
+      case "sha256":
+        return hashSHA256(plaintext)
+
+      case "keccak256":
+        return hashKeccak256(plaintext)
+
+      case "ripemd160":
+        return hashRIPEMD160(plaintext)
 
       default:
         return "Algorithm not implemented"

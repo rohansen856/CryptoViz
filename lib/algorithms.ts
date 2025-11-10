@@ -283,4 +283,178 @@ export const algorithms: Algorithm[] = [
       ciphertext: "Khoor, Zruog!",
     },
   },
+  {
+    id: "secp256k1",
+    name: "secp256k1 Elliptic Curve",
+    category: "asymmetric",
+    keySize: "256 bits",
+    useCases: ["Bitcoin", "Ethereum", "Cryptocurrency wallets", "Digital signatures"],
+    description: "The elliptic curve used by Bitcoin and Ethereum for public/private key cryptography and digital signatures.",
+    securityLevel: "high",
+    year: 2000,
+    steps: [
+      {
+        title: "Private Key Generation",
+        description: "Generate a random 256-bit private key in the range [1, n-1] where n is the curve order.",
+        example: "Private key: 32 random bytes",
+      },
+      {
+        title: "Public Key Derivation",
+        description: "Multiply the private key by the generator point G to get the public key Q = d × G.",
+        example: "Public key: Point on curve (x, y)",
+      },
+      {
+        title: "Point Operations",
+        description: "Perform elliptic curve point addition and scalar multiplication using curve equation y² = x³ + 7.",
+      },
+      {
+        title: "Address Generation",
+        description: "Create wallet addresses from public keys using hash functions (Bitcoin/Ethereum specific).",
+      },
+    ],
+    example: {
+      plaintext: "Message for signing",
+      key: "Private key (256-bit random)",
+      ciphertext: "Public key coordinates + Address",
+    },
+  },
+  {
+    id: "ecdsa",
+    name: "ECDSA Digital Signatures",
+    category: "asymmetric",
+    keySize: "256 bits (secp256k1)",
+    useCases: ["Bitcoin transactions", "Ethereum transactions", "Digital signatures", "Authentication"],
+    description: "Elliptic Curve Digital Signature Algorithm used by most blockchains for transaction signing and verification.",
+    securityLevel: "high",
+    year: 1992,
+    steps: [
+      {
+        title: "Message Hashing",
+        description: "Hash the message using SHA-256 (Bitcoin) or Keccak-256 (Ethereum).",
+        example: "Hash = SHA-256(transaction_data)",
+      },
+      {
+        title: "Signature Generation",
+        description: "Generate signature components (r, s) using private key and message hash.",
+        example: "r = (k × G).x mod n, s = k⁻¹(hash + r × private_key) mod n",
+      },
+      {
+        title: "Signature Verification",
+        description: "Verify signature using public key and original message hash.",
+        example: "Check if r equals (u₁G + u₂Q).x mod n",
+      },
+      {
+        title: "Recovery Parameter",
+        description: "Ethereum adds recovery parameter v to recover public key from signature alone.",
+      },
+    ],
+    example: {
+      plaintext: "Transfer 1 BTC to Alice",
+      key: "ECDSA private key",
+      ciphertext: "Digital signature (r, s, v)",
+    },
+  },
+  {
+    id: "sha256",
+    name: "SHA-256",
+    category: "hashing",
+    keySize: "N/A - Hash function",
+    useCases: ["Bitcoin mining", "Block hashing", "Merkle trees", "Proof-of-Work"],
+    description: "Cryptographic hash function used by Bitcoin for mining, block verification, and address generation.",
+    securityLevel: "high",
+    year: 2001,
+    steps: [
+      {
+        title: "Message Padding",
+        description: "Pad message to be congruent to 448 mod 512 bits, then append 64-bit length.",
+      },
+      {
+        title: "Initialize Hash Values",
+        description: "Set initial hash values H₀ through H₇ using fractional parts of square roots of first 8 primes.",
+      },
+      {
+        title: "Process Message Blocks",
+        description: "Process each 512-bit block through 64 rounds of operations using constants and functions.",
+        example: "64 rounds of: T₁ = h + Σ₁(e) + Ch(e,f,g) + Kₜ + Wₜ",
+      },
+      {
+        title: "Final Hash",
+        description: "Produce final 256-bit hash value from the processed state.",
+      },
+    ],
+    example: {
+      plaintext: "Hello, World!",
+      key: "N/A - Hashing function",
+      ciphertext: "dffd6021bb2bd5b0af676290809ec3a53191dd81c7f70a4b28688a362182986f",
+    },
+  },
+  {
+    id: "keccak256",
+    name: "Keccak-256 (Ethereum)",
+    category: "hashing",
+    keySize: "N/A - Hash function",
+    useCases: ["Ethereum", "Smart contracts", "Address generation", "Event signatures"],
+    description: "Hash function used by Ethereum, based on Keccak (pre-standardized SHA-3). Different from official SHA-3.",
+    securityLevel: "high",
+    year: 2012,
+    steps: [
+      {
+        title: "Absorption Phase",
+        description: "Absorb input into the sponge state using Keccak permutation rounds.",
+        example: "1088-bit rate, 512-bit capacity",
+      },
+      {
+        title: "Keccak-f Permutation",
+        description: "Apply 24 rounds of θ, ρ, π, χ, ι operations on 5×5 state matrix.",
+        example: "24 rounds of 5-step permutations",
+      },
+      {
+        title: "Squeezing Phase",
+        description: "Extract 256 bits of output from the final state.",
+      },
+      {
+        title: "Ethereum Usage",
+        description: "Generate addresses, function selectors, and event topics for smart contracts.",
+      },
+    ],
+    example: {
+      plaintext: "Hello, World!",
+      key: "N/A - Hashing function",
+      ciphertext: "acaf3289d7b601cbd114fb36c4d29c85bbfd5e133f14cb355c3fd8d99367964f",
+    },
+  },
+  {
+    id: "ripemd160",
+    name: "RIPEMD-160",
+    category: "hashing",
+    keySize: "N/A - Hash function",
+    useCases: ["Bitcoin addresses", "Hash160", "Two-round hashing", "Legacy systems"],
+    description: "160-bit hash function used by Bitcoin for address generation, typically after SHA-256.",
+    securityLevel: "medium",
+    year: 1996,
+    steps: [
+      {
+        title: "Initialize State",
+        description: "Set initial 160-bit state using five 32-bit words.",
+      },
+      {
+        title: "Dual Processing",
+        description: "Process message using two parallel lines (left and right) with different operations.",
+        example: "80 rounds: 16 rounds × 5 different functions",
+      },
+      {
+        title: "Combine Results",
+        description: "Combine left and right line results to produce final 160-bit hash.",
+      },
+      {
+        title: "Bitcoin Usage",
+        description: "Used as Hash160(SHA-256(pubkey)) for Bitcoin addresses.",
+      },
+    ],
+    example: {
+      plaintext: "Hello, World!",
+      key: "N/A - Hashing function",
+      ciphertext: "527a6a4b9a6da75607546842e0e00105350b1aaf",
+    },
+  },
 ]
