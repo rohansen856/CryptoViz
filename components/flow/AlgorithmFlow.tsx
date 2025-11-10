@@ -41,7 +41,7 @@ export function AlgorithmFlow({ algorithm, inputText, inputKey, encryptedResult 
     nodes.push({
       id: 'input',
       type: 'input',
-      position: { x: 50, y: 100 },
+      position: { x: 50, y: 200 },
       data: {
         content: inputText.slice(0, 20) + (inputText.length > 20 ? '...' : ''),
         type: algorithm.category === 'hashing' ? 'message' : 'plaintext'
@@ -53,7 +53,7 @@ export function AlgorithmFlow({ algorithm, inputText, inputKey, encryptedResult 
       nodes.push({
         id: 'key',
         type: 'key',
-        position: { x: 50, y: 200 },
+        position: { x: 80, y: 400 },
         data: {
           key: inputKey,
           keySize: algorithm.keySize,
@@ -63,12 +63,19 @@ export function AlgorithmFlow({ algorithm, inputText, inputKey, encryptedResult 
       })
     }
 
-    // Process nodes for each algorithm step
+    // Process nodes for each algorithm step - scattered positioning
     algorithm.steps.forEach((step, index) => {
+      const baseX = 400 + (index * 350)
+      const baseY = 150
+
+      // Create scattered effect with alternating high/low positions
+      const scatterY = index % 2 === 0 ? baseY : baseY + 200
+      const scatterX = baseX + (index % 3 === 1 ? 50 : index % 3 === 2 ? -30 : 0)
+
       nodes.push({
         id: `step-${index}`,
         type: 'process',
-        position: { x: 350 + (index * 300), y: 100 },
+        position: { x: scatterX, y: scatterY },
         data: {
           title: step.title,
           description: step.description,
@@ -81,11 +88,14 @@ export function AlgorithmFlow({ algorithm, inputText, inputKey, encryptedResult 
       })
     })
 
-    // Output node
+    // Output node - positioned with slight offset
+    const outputX = 400 + (algorithm.steps.length * 350) + 20
+    const outputY = algorithm.steps.length % 2 === 0 ? 180 : 320
+
     nodes.push({
       id: 'output',
       type: 'output',
-      position: { x: 350 + (algorithm.steps.length * 300), y: 100 },
+      position: { x: outputX, y: outputY },
       data: {
         result: encryptedResult,
         length: encryptedResult.length,
@@ -190,8 +200,37 @@ export function AlgorithmFlow({ algorithm, inputText, inputKey, encryptedResult 
   }
 
   return (
-    <div className="w-full h-[600px] border rounded-lg bg-background">
-      {/* Controls */}
+    <div className="w-full h-[600px] border rounded-lg bg-background relative">
+      {/* React Flow */}
+      <ReactFlow
+        nodes={nodes}
+        edges={edges}
+        onNodesChange={onNodesChange}
+        onEdgesChange={onEdgesChange}
+        onConnect={onConnect}
+        nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
+        fitView
+        attributionPosition="top-right"
+        proOptions={{ hideAttribution: true }}
+      >
+        <Controls className="bg-background/90 backdrop-blur border" />
+        <MiniMap
+          className="bg-background/90 backdrop-blur border"
+          nodeColor={(node) => {
+            switch (node.type) {
+              case 'input': return '#3b82f6'
+              case 'process': return '#10b981'
+              case 'output': return '#f59e0b'
+              case 'key': return '#eab308'
+              default: return '#6b7280'
+            }
+          }}
+        />
+        <Background variant={BackgroundVariant.Dots} gap={20} size={1} />
+      </ReactFlow>
+
+      {/* Controls - Overlaid on canvas */}
       <div className="absolute top-4 left-4 z-10 flex gap-2">
         <Button
           variant="outline"
@@ -230,35 +269,6 @@ export function AlgorithmFlow({ algorithm, inputText, inputKey, encryptedResult 
           Step {currentStep + 1} of {algorithm.steps.length}
         </div>
       </div>
-
-      {/* React Flow */}
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onConnect={onConnect}
-        nodeTypes={nodeTypes}
-        edgeTypes={edgeTypes}
-        fitView
-        attributionPosition="top-right"
-        proOptions={{ hideAttribution: true }}
-      >
-        <Controls className="bg-background/90 backdrop-blur border" />
-        <MiniMap
-          className="bg-background/90 backdrop-blur border"
-          nodeColor={(node) => {
-            switch (node.type) {
-              case 'input': return '#3b82f6'
-              case 'process': return '#10b981'
-              case 'output': return '#f59e0b'
-              case 'key': return '#eab308'
-              default: return '#6b7280'
-            }
-          }}
-        />
-        <Background variant={BackgroundVariant.Dots} gap={20} size={1} />
-      </ReactFlow>
     </div>
   )
 }

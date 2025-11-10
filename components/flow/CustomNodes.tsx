@@ -240,18 +240,20 @@ export function AnimatedEdge({
         <motion.circle
           r="3"
           fill="#3b82f6"
-          initial={{ offsetDistance: "0%" }}
-          animate={{ offsetDistance: "100%" }}
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
           transition={{
             duration: 2,
             repeat: Infinity,
             ease: "linear"
           }}
-          style={{
-            offsetPath: `path('${edgePath}')`,
-            offsetRotate: "auto"
-          }}
-        />
+        >
+          <animateMotion
+            dur="2s"
+            repeatCount="indefinite"
+            path={edgePath}
+          />
+        </motion.circle>
       )}
       <defs>
         <marker
