@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Eye, EyeOff } from "lucide-react"
+import { Eye, EyeOff, Copy, Check } from "lucide-react"
 import { encrypt } from "@/lib/encryption"
 import { AlgorithmFlow } from "@/components/flow/AlgorithmFlow"
 
@@ -20,6 +20,7 @@ export function AlgorithmVisualizer({ algorithm }: AlgorithmVisualizerProps) {
   const [inputText, setInputText] = useState(algorithm.example.plaintext)
   const [inputKey, setInputKey] = useState(algorithm.example.key)
   const [showKey, setShowKey] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   // Compute encrypted result dynamically
   const encryptedResult = useMemo(() => {
@@ -43,6 +44,26 @@ export function AlgorithmVisualizer({ algorithm }: AlgorithmVisualizerProps) {
   const handleReset = () => {
     setCurrentStep(0)
     setIsPlaying(false)
+  }
+
+  const handleCopy = async () => {
+    if (!encryptedResult) return
+
+    try {
+      await navigator.clipboard.writeText(encryptedResult)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch (err) {
+      // Fallback for older browsers
+      const textArea = document.createElement('textarea')
+      textArea.value = encryptedResult
+      document.body.appendChild(textArea)
+      textArea.select()
+      document.execCommand('copy')
+      document.body.removeChild(textArea)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    }
   }
 
   const step = algorithm.steps[currentStep]
@@ -225,8 +246,28 @@ export function AlgorithmVisualizer({ algorithm }: AlgorithmVisualizerProps) {
 
         <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50 to-transparent dark:border-emerald-900/30 dark:from-emerald-950/20">
           <CardHeader>
-            <CardTitle className="text-lg">
+            <CardTitle className="text-lg flex items-center justify-between">
               {algorithm.category === "hashing" ? "Hash Result" : "Result: Ciphertext"}
+              {encryptedResult && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleCopy}
+                  className="h-8"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-4 w-4 mr-1" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4 mr-1" />
+                      Copy
+                    </>
+                  )}
+                </Button>
+              )}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">

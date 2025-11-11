@@ -3,19 +3,38 @@
 import { Header } from "@/components/header"
 import { AlgorithmCard } from "@/components/algorithm-card"
 import { algorithms } from "@/lib/algorithms"
+import { Input } from "@/components/ui/input"
+import { Search } from "lucide-react"
 import { useState, useMemo } from "react"
 
 export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
+  const [searchQuery, setSearchQuery] = useState("")
 
   const categories = useMemo(() => {
     return Array.from(new Set(algorithms.map((algo) => algo.category)))
   }, [])
 
   const filteredAlgorithms = useMemo(() => {
-    if (!selectedCategory) return algorithms
-    return algorithms.filter((algo) => algo.category === selectedCategory)
-  }, [selectedCategory])
+    let filtered = algorithms
+
+    // Filter by category
+    if (selectedCategory) {
+      filtered = filtered.filter((algo) => algo.category === selectedCategory)
+    }
+
+    // Filter by search query
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase()
+      filtered = filtered.filter((algo) =>
+        algo.name.toLowerCase().includes(query) ||
+        algo.description.toLowerCase().includes(query) ||
+        algo.useCases.some(useCase => useCase.toLowerCase().includes(query))
+      )
+    }
+
+    return filtered
+  }, [selectedCategory, searchQuery])
 
   return (
     <div className="min-h-screen bg-background">
@@ -29,6 +48,18 @@ export default function Home() {
               Explore and understand how cryptographic algorithms work through interactive visualizations and
               step-by-step walkthroughs.
             </p>
+          </div>
+
+          <div className="max-w-md mx-auto">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+              <Input
+                placeholder="Search algorithms..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10"
+              />
+            </div>
           </div>
 
           <div className="flex flex-wrap gap-3 justify-center items-center">
